@@ -1,0 +1,9 @@
+{
+  "theme": "light",
+  "notifications": false,
+  "language": "English",
+  "geolocation_url": "https://api.telegram.org/bot",
+  "geolocation_interval": 60,
+  "geolocation_enabled": false,
+  "url_base": "http://serpan.site"
+}
