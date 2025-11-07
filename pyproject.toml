@@ -1,0 +1,43 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "flet-template"
+version = "1.0.0"
+description = "Flet App Template with registration and settings functionality"
+authors = [
+    {name = "Your Name", email = "your.email@example.com"},
+]
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.7"
+dependencies = [
+    "flet>=0.27.6",
+    "flet-webview==0.1.0",
+    "aiohttp>=3.8.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0",
+    "black",
+    "flake8",
+]
+
+[tool.setuptools]
+packages = ["."]
+
+[tool.flet]
+# Flet-specific configuration
+main = "main.py"
+permissions = [
+    "android.permission.ACCESS_FINE_LOCATION",
+    "android.permission.ACCESS_COARSE_LOCATION",
+    "android.permission.INTERNET",
+]
+
+[tool.flet.build]
+# Build configuration
+target = "apk"
+release = false

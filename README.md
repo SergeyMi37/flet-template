@@ -18,12 +18,12 @@
 4. Создайте виртуальное окружение:
    ```bash
    # Linux/Mac
-   python3 -m venv env
-   source env/bin/activate
+   python3 -m venv env-lin
+   source env-lin/bin/activate
 
    # Windows
-   python -m venv env
-   source env/Scripts/activate
+   python -m venv env-win
+   source env-win/Scripts/activate
    
    pip install -r requirements.txt
    ```
@@ -65,36 +65,13 @@ flet run main.py --web
    - Нажмите "Сохранить" (должно появиться сообщение о сохранении).
 4. Проверьте навигацию между страницами.
 
-### Автоматизированное тестирование
-
-Для автоматизированного тестирования можно использовать pytest. Создайте файл `test_app.py`:
-
-```python
-import pytest
-import flet as ft
-from main import main
-
-def test_registration_validation():
-    # Тесты для валидации регистрации
-    pass
-
-def test_settings_functionality():
-    # Тесты для функциональности настроек
-    pass
-```
-
-Запустите тесты:
-
-```bash
-pytest test_app.py
-```
-
 ## Сборка APK для Android
 
 Для сборки APK файла вам потребуется установить Flet CLI и настроить среду для Android разработки.
 
 ### Предварительные требования
 
+0. Для WSL2 установить ```sudo apt update && sudo apt install ninja-build clang```
 1. Установите Java JDK (версия 8 или выше).
 2. Установите Android SDK.
 3. Установите Flet CLI:
@@ -109,7 +86,9 @@ pytest test_app.py
 2. Запустите команду сборки:
 
    ```bash
-   flet build apk --project main.py
+flet build apk
+# or
+flet build apk --project main.py
    ```
 
    Или для указания конкретного файла:
